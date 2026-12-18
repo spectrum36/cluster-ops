@@ -7,7 +7,8 @@ metadata:
 spec:
   accessModes:
     - ReadWriteMany
-  storageClassName: longhorn
+  storageClassName: ""
   resources:
     requests:
       storage: 350Gi
+  volumeName: music-nfs

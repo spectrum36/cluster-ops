@@ -6,4 +6,4 @@ metadata:
 resources:
   - music-pv.yaml
   - music-pvc.yaml
-  - apps/
+  - longhorn/
