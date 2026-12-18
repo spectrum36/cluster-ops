@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Secret
 metadata:
-    name: soularr-secrets
+    name: soularr-config
     namespace: media
 stringData:
     config: ENC[AES256_GCM,data:EVyFCTDHrHHQPx8ulSdTyP1dN5Wj7TLTtN6c8v8UcGYqWmDGPjwIkbtytrJoSZ7AzBHk0HudmHAJMUjfBbBihXxKfZUlNZCxt1kfp3QBW3EeVQtT7D8CZsJDiWa5wHiyFk7OosSKX3bTce0khDgZekflWyQgfL2ryw7QYMsCmonKdikLP4BYUQS2A05bRjGFNvZqzIn1a3uoiNiui8KeG9bdtca+4mnUIJXTzSZExyA0jN4yoXS6G8VgRlTqKfuEw+VoUmx0bRrv/h0HcYd05qVXqEHW+AIb4jH3JI0+/J1mppUjAftxbrdgGM90,iv:A8mfhx9/bYY0geZ7DxWzemWF7+WhruWJ9pO2TThaEdA=,tag:CXKEoPrQg7KEPc/06LTOPw==,type:str]
