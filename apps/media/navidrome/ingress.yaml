@@ -6,8 +6,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: torment-node
-      http:
+    - http:
         paths:
           - path: /navi
             pathType: Prefix
