@@ -76,7 +76,6 @@ spec:
               mountPath: /app
             - name: music
               mountPath: /downloads
-              readOnly: true
       volumes:
         - name: data
           persistentVolumeClaim:
