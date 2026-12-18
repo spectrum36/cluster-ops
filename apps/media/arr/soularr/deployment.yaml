@@ -32,11 +32,11 @@ spec:
             - name: TZ
               value: America/Chicago
             - name: SCRIPT_INTERVAL
-              value: 300
+              value: "300"
             - name: WEBUI_ENABLED
-              value: true
+              value: "true"
             - name: WEBUI_PORT
-              value: 8265
+              value: "8265"
           livenessProbe:
             httpGet:
               path: /ping
