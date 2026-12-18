@@ -36,7 +36,7 @@ spec:
               protocol: TCP
           env:
             - name: SLSKD_REMOTE_CONFIGURATION
-              value: true
+              value: "true"
             - name: SLSKD_SLSK_USERNAME
               valueFrom:
                 secretKeyRef:
@@ -54,7 +54,7 @@ spec:
             - name: SLSKD_SHARED_DIR
               value: /downloads/music
             - name: SLSKD_UMASK
-              value: 000
+              value: "000"
             - name: SLSKD_URL_BASE
               value: /slskd
           livenessProbe:
