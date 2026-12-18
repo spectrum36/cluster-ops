@@ -30,7 +30,7 @@ spec:
               protocol: TCP
           env:
             - name: ND_SCANSCHEDULE
-              value: "@every 1h"
+              value: "@every 15m"
             - name: ND_LOGLEVEL
               value: "info"
             - name: ND_DATAFOLDER
