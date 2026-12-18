@@ -12,6 +12,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: navidrome
+                name: slskd
                 port:
                   number: 5030
