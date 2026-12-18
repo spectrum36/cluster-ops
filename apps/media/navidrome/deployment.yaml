@@ -56,7 +56,7 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: navidrome-data
+            claimName: navidrome-d
         - name: music
           persistentVolumeClaim:
             claimName: media-nfs
