@@ -3,6 +3,7 @@ apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: music-nfs
+  namespace: media
 spec:
   capacity:
     storage: 350Gi
