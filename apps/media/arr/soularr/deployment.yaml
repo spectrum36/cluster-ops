@@ -68,4 +68,4 @@ spec:
             claimName: music-pvc
         - name: config
           secret:
-            secretName: config
+            secretName: soularr-config
