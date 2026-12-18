@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - navidrome/
   - slskd/
+  - arr/
