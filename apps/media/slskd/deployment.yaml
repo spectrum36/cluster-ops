@@ -81,6 +81,7 @@ spec:
               mountPath: /app
             - name: music
               mountPath: /downloads
+      volumes:
         - name: data
           persistentVolumeClaim:
             claimName: slskd-d
