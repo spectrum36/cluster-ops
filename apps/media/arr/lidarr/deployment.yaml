@@ -31,6 +31,8 @@ spec:
           env:
             - name: TZ
               value: America/Chicago
+            - name: LIDARR__SERVER__URLBASE
+              value: /lidarr
           livenessProbe:
             httpGet:
               path: /ping

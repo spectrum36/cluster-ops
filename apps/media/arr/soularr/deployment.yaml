@@ -67,5 +67,5 @@ spec:
           persistentVolumeClaim:
             claimName: music-pvc
         - name: config
-          configMap:
-            name: soularr-config
+          secret:
+            secretName: soularr-config
