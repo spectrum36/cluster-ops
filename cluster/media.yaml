@@ -14,3 +14,7 @@ spec:
     kind: GitRepository
     name: flux-system
   targetNamespace: media
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
