@@ -76,6 +76,9 @@ spec:
               mountPath: /app
             - name: music
               mountPath: /downloads
+            - name: key
+              mountPath: /app/slskd.yml
+              subPath: slskd.yml
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -83,3 +86,6 @@ spec:
         - name: music
           persistentVolumeClaim:
             claimName: music-pvc
+        - name: key
+          secret:
+            secretName: slskd-key
