@@ -1,0 +1,82 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slskd
+  labels:
+    app: slskd
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: slskd
+  template:
+    metadata:
+      labels:
+        app: slskd
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: slskd
+          image: slskd/slskd:latest
+          ports:
+            - name: http
+              containerPort: 4533
+              protocol: TCP
+            - name: http
+              containerPort: 5031
+              protocol: TCP
+            - name: http
+              containerPort: 5030
+              protocol: TCP
+          env:
+            - name: SLSKD_REMOTE_CONFIGURATION
+              value: true
+            - name: SLSKD_SLSK_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: slskd-passwords
+                  key: username
+            - name: SLSKD_SLSK_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: slskd-secrets
+                  key: password
+            - name: SLSKD_DOWNLOADS_DIR
+              value: /downloads/music
+            - name: SLSKD_INCOMPLETE_DIR
+              value: /downloads/incomplete
+            - name: SLSKD_SHARED_DIR
+              value: /downloads/music
+            - name: SLSKD_UMASK
+              value: 000
+            - name: SLSKD_URL_BASE
+              value: /slskd
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /app
+            - name: music
+              mountPath: /music
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: slskd-d
+        - name: music
+          persistentVolumeClaim:
+            claimName: music-pvc

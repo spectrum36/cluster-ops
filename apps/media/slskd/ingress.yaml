@@ -1,0 +1,18 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: slskd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: torment-node
+      http:
+        paths:
+          - path: /slskd
+            pathType: Prefix
+            backend:
+              service:
+                name: navidrome
+                port:
+                  number: 5030
