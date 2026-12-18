@@ -36,7 +36,7 @@ spec:
             - name: ND_DATAFOLDER
               value: "/data"
             - name: ND_MUSICFOLDER
-              value: "/music"
+              value: "/music/music"
             - name: ND_BASEURL
               value: /navi
           livenessProbe:
