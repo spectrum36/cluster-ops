@@ -16,6 +16,7 @@ spec:
   interval: 30m
   chart:
     spec:
+      timeout: 10m
       chart: longhorn
       version: "1.13.1"
       sourceRef:
