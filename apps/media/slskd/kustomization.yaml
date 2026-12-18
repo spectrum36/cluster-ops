@@ -7,4 +7,3 @@ resources:
   - service.yaml
   - ingress.yaml
   - slskd-secrets.sops.yaml
-  - key.sops.yaml

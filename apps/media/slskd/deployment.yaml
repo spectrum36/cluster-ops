@@ -47,6 +47,11 @@ spec:
                 secretKeyRef:
                   name: slskd-secrets
                   key: password
+            - name: SLSKD_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: slskd-secrets
+                  key: key
             - name: SLSKD_DOWNLOADS_DIR
               value: /downloads/music
             - name: SLSKD_INCOMPLETE_DIR
@@ -76,16 +81,9 @@ spec:
               mountPath: /app
             - name: music
               mountPath: /downloads
-            - name: key
-              mountPath: /app/slskd.yml
-              subPath: slskd.yml
-      volumes:
         - name: data
           persistentVolumeClaim:
             claimName: slskd-d
         - name: music
           persistentVolumeClaim:
             claimName: music-pvc
-        - name: key
-          secret:
-            secretName: slskd-key
