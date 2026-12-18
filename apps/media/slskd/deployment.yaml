@@ -40,7 +40,7 @@ spec:
             - name: SLSKD_SLSK_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: slskd-passwords
+                  name: slskd-secrets
                   key: username
             - name: SLSKD_SLSK_PASSWORD
               valueFrom:
