@@ -5,6 +5,8 @@ metadata:
   name: media
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: storage
   interval: 10m
   path: ./apps/media
   prune: true
