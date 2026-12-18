@@ -37,6 +37,8 @@ spec:
               value: "/data"
             - name: ND_MUSICFOLDER
               value: "/music"
+            - name: ND_BASEURL
+              value: /navi
           livenessProbe:
             httpGet:
               path: /ping
