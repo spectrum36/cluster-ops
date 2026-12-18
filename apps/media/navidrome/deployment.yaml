@@ -59,4 +59,4 @@ spec:
             claimName: navidrome-d
         - name: music
           persistentVolumeClaim:
-            claimName: music-nfs
+            claimName: music-pvc
