@@ -1,0 +1,18 @@
+---
+apiVersion: v1
+kind: Ingress
+metadata:
+  name: navidrome
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: http://torment-node
+      http:
+        paths:
+          - path: /navi
+            pathType: Prefix
+            backend:
+              service:
+                name: navidrome
+                port:
+                  number: 4533
