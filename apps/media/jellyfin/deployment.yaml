@@ -58,4 +58,4 @@ spec:
       volumes:
         - name: media
           persistentVolumClaim:
-            claimName: media-nfs
+            claimName: media-pvc
