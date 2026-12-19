@@ -31,12 +31,6 @@ spec:
           env:
             - name: TZ
               value: America/Chicago
-            - name: SONARR__SERVER__URLBASE
-              value: /jellyfin
-            - name: SONARR__SERVER__ALLOWEDHOSTS
-              value: "*"
-            - name: SONARR__SERVER__BINDADDRESS
-              value: "*"
           livenessProbe:
             httpGet:
               path: /ping
@@ -52,17 +46,16 @@ spec:
             periodSeconds: 10
             failureThreshold: 3
           volumeMounts:
-            - name: config
+            - name: media
               mountPath: /config
+              subpath: config
             - name: media
               mountPath: /media
+              subPath: media
+            - name: media
+              mountPath: /cache
+              subpath: cache
       volumes:
-        - name: config
-          persistentVolumeClaim:
-            claimName: jellyfin-config
-        - name: cache
-          persistentVolumeClaim:
-            claimName: jellyfin-cache
         - name: media
           persistentVolumClaim:
             claimName: media-nfs

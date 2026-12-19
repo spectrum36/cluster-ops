@@ -8,10 +8,18 @@ spec:
   rules:
     - http:
         paths:
-          - path: /jellyfin
+          - path: /jelly
             pathType: Prefix
             backend:
               service:
                 name: jellyfin
                 port:
                   number: 8096
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: jelly-strip
+spec:
+  stripPrefix:
+    prefixes: [/jelly]
