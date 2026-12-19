@@ -33,6 +33,10 @@ spec:
               value: America/Chicago
             - name: LIDARR__SERVER__URLBASE
               value: /lidarr
+            - name: LIDARR__SERVER__ALLOWEDHOSTS
+              value: "*"
+            - name: LIDARR__SERVER__BINDADDRESS
+              value: "*"
           livenessProbe:
             httpGet:
               path: /ping
