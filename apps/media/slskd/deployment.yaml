@@ -57,7 +57,7 @@ spec:
             - name: SLSKD_INCOMPLETE_DIR
               value: /music/downloads/slskd/incomplete
             - name: SLSKD_SHARED_DIR
-              value: /music/downloads/slskd/complete
+              value: /music/music
             - name: SLSKD_UMASK
               value: "000"
             - name: SLSKD_URL_BASE
