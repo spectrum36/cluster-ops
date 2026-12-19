@@ -55,7 +55,7 @@ spec:
             - name: SLSKD_DOWNLOADS_DIR
               value: /music/downloads/slskd/complete
             - name: SLSKD_INCOMPLETE_DIR
-              value: /muscic/downloads/slskd/incomplete
+              value: /music/downloads/slskd/incomplete
             - name: SLSKD_SHARED_DIR
               value: /music/downloads/slskd/complete
             - name: SLSKD_UMASK
