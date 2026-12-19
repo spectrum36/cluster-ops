@@ -48,13 +48,13 @@ spec:
           volumeMounts:
             - name: media
               mountPath: /config
-              subpath: config
+              subPath: config
             - name: media
               mountPath: /media
               subPath: media
             - name: media
               mountPath: /cache
-              subpath: cache
+              subPath: cache
       volumes:
         - name: media
           persistentVolumClaim:
