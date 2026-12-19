@@ -64,6 +64,8 @@ spec:
               value: /slskd
             - name: SLSKD_UPLOAD_SLOTS
               value: "25"
+            - name: SLSKD_LISTEN_PORT
+              value: "50300"
           livenessProbe:
             httpGet:
               path: /ping
