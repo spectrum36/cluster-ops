@@ -53,11 +53,11 @@ spec:
                   name: slskd-secrets
                   key: key
             - name: SLSKD_DOWNLOADS_DIR
-              value: /downloads/music
+              value: /music/downloads/slskd/complete
             - name: SLSKD_INCOMPLETE_DIR
-              value: /downloads/incomplete
+              value: /muscic/downloads/slskd/incomplete
             - name: SLSKD_SHARED_DIR
-              value: /downloads/music
+              value: /music/downloads/slskd/complete
             - name: SLSKD_UMASK
               value: "000"
             - name: SLSKD_URL_BASE
@@ -80,7 +80,7 @@ spec:
             - name: data
               mountPath: /app
             - name: music
-              mountPath: /downloads
+              mountPath: /music
       volumes:
         - name: data
           persistentVolumeClaim:
