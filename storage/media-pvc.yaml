@@ -10,5 +10,5 @@ spec:
   storageClassName: ""
   resources:
     requests:
-      storage: 350Gi
+      storage: 300Gi
   volumeName: video-nfs
