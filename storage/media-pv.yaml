@@ -19,4 +19,4 @@ spec:
     - retrans=2
   nfs:
     server: 192.168.1.135
-    path: /home/spec/media
+    path: /home/spec/jelllyfin
