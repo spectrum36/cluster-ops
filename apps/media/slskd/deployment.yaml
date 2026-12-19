@@ -62,6 +62,8 @@ spec:
               value: "000"
             - name: SLSKD_URL_BASE
               value: /slskd
+            - name: SLSKD_UPLOAD_SLOTS
+              value: "25"
           livenessProbe:
             httpGet:
               path: /ping
