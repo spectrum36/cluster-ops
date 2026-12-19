@@ -1,0 +1,7 @@
+piVersion: v1
+kind: ConfigMap
+metadata:
+  name: slskd-profile
+  data:
+    description: |-
+          Hey there, I've most got electonic music, as well as some rock. I'm hosting slskd on a kubernetes cluster made of some old laptops with broken screens. I can't speak to performance, but uptime should be great. If I'm not sharing anything, please reach out and let me know. I have slkd set up to share files, but I've had a few users tell me I'm not sharing anything, so I'm still working out the kinks.
