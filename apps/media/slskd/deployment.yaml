@@ -66,11 +66,6 @@ spec:
               value: "25"
             - name: SLSKD_LISTEN_PORT
               value: "50300"
-            - name: SLSKD_SLSK_DESCRIPTION
-              valueFrom:
-                configMapKeyRef:
-                  name: slskd-profile
-                  key: description
 
           livenessProbe:
             httpGet:
