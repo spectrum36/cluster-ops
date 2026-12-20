@@ -8,6 +8,8 @@ spec:
   routes:
     - kind: Rule
       match: PathPrefix(`/qbit`) && !Host(`www.torment-nexus.org`)
+      middleware:
+        - name: qbit-strip
       services:
         - name: qbit
           port: 7000
