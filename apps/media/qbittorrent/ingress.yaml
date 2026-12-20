@@ -11,3 +11,12 @@ spec:
       services:
         - name: qbit
           port: 7000
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: qbit-strip
+spec:
+  stripPrefix:
+    prefixes:
+      - /qbit
