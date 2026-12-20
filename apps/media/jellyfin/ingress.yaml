@@ -15,11 +15,3 @@ spec:
                 name: jellyfin
                 port:
                   number: 8096
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: jelly-strip
-spec:
-  stripPrefix:
-    prefixes: [/jelly]
