@@ -63,7 +63,7 @@ spec:
             claimName: media-pvc
         - name: config
           persistentVolumeClaim:
-            claimName: jellfin-c
+            claimName: jellyfin-c
         - name: image
           persistenVolumeClaim:
             claimName: images
