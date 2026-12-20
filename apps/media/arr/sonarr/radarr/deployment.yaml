@@ -2,70 +2,64 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: soularr
+  name: radarr
   labels:
-    app: soularr
+    app: radarr
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: soularr
+      app: radarr
   template:
     metadata:
       labels:
-        app: soularr
+        app: radarr
     spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
       containers:
-        - name: soularr
-          image: mrusse08/soularr:latest
+        - name: radarr
+          image: lscr.io/linuxserver/radarr:latest
           ports:
             - name: http
-              containerPort: 8265
+              containerPort: 7878
               protocol: TCP
           env:
             - name: TZ
               value: America/Chicago
-            - name: SCRIPT_INTERVAL
-              value: "300"
-            - name: WEBUI_ENABLED
-              value: "true"
-            - name: WEBUI_PORT
-              value: "8265"
+            - name: RADARR__SERVER__URLBASE
+              value: /radarr
+            - name: RADARR__SERVER__ALLOWEDHOSTS
+              value: "*"
+            - name: RADARR__SERVER__BINDADDRESS
+              value: "*"
           livenessProbe:
             httpGet:
-              path: /
+              path: /ping
               port: http
             initialDelay: 5
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /
+              path: /ping
               port: http
             initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 3
           volumeMounts:
             - name: data
-              mountPath: /data
-            - name: music
-              mountPath: /downloads
-            - name: config
-              mountPath: /data/config.ini
-              subPath: config.ini
+              mountPath: /config
+            - name: media
+              mountPath: /media
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: soularr-d
-        - name: music
-          persistentVolumeClaim:
-            claimName: music-pvc
-        - name: config
-          secret:
-            secretName: soularr-config
+            claimName: radarr-d
+        - name: media
+          persistentVolumClaim:
+            claimName: media-nfs

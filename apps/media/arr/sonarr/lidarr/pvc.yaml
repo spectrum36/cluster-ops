@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: soularr-d
+  name: lidarr-d
 spec:
   accessModes:
     - ReadWriteOnce
