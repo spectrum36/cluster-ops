@@ -10,4 +10,4 @@ spec:
       match: PathPrefix(`/jelly`)
       services:
         - name: jellyfin
-          port: 8069
+          port: 8096
