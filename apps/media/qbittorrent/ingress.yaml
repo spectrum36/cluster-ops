@@ -31,5 +31,5 @@ metadata:
 spec:
   redirectRegex:
     regex: ^(https?)://([^/]+)/qbit$
-    replacement: ${1}://${1}/qbit/
+    replacement: ${1}://${2}/qbit/
     permanent: false
