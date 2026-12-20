@@ -9,5 +9,5 @@ spec:
     - kind: Rule
       match: PathPrefix(`/lidarr`) && !Host(`www.torment-nexus.org`)
       services:
-        - name: slskd
+        - name: lidarr
           port: 8686
