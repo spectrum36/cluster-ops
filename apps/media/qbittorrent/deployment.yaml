@@ -30,10 +30,10 @@ spec:
               protocol: TCP
             - name: torrent
               containerPort: 51413
-              protocol: tcp
+              protocol: TCP
             - name: torrent-udp
               containerPort: 51413
-              protocol: udp
+              protocol: UDP
           env:
             - name: TZ
               value: America/Chicago
