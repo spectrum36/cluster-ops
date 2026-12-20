@@ -39,6 +39,8 @@ spec:
               value: "/music/music"
             - name: ND_BASEURL
               value: /navi
+            - name: ND_SESSIONTIMEOUT
+              value: "87600h"
           livenessProbe:
             httpGet:
               path: /ping
