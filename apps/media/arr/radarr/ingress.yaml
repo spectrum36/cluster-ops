@@ -9,5 +9,5 @@ spec:
     - kind: Rule
       match: PathPrefix(`/radarr`) && !Host(`www.torment-nexus.org`)
       services:
-        - name: slskd
+        - name: radarr
           port: 7878

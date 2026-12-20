@@ -9,5 +9,5 @@ spec:
     - kind: Rule
       match: PathPrefix(`/prowlarr`) && !Host(`www.torment-nexus.org`)
       services:
-        - name: slskd
+        - name: prowlarr
           port: 9696
