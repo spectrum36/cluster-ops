@@ -61,5 +61,5 @@ spec:
           persistentVolumeClaim:
             claimName: radarr-d
         - name: media
-          persistentVolumClaim:
-            claimName: media-nfs
+          persistentVolumeClaim:
+            claimName: media-pvc
