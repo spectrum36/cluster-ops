@@ -6,3 +6,4 @@ resources:
   - slskd/
   - arr/
   - jellyfin/
+  - qbittorrent/
