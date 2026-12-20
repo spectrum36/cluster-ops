@@ -10,6 +10,7 @@ spec:
       match: PathPrefix(`/qbit`) && !Host(`www.torment-nexus.org`)
       middlewares:
         - name: qbit-strip
+        - name: qbit-redirect
       services:
         - name: qbit
           port: 7000
@@ -22,3 +23,13 @@ spec:
   stripPrefix:
     prefixes:
       - /qbit
+---
+apiVersion: traefik.io/v1alph1
+kind: Middleware
+metadata:
+  name: qbit-redirect
+spec:
+  redirectRegex:
+    regex: ^(https?)://([^/]+)/qbit$
+    replacement: ${1}://${1}/qbit/
+    permanent: false
