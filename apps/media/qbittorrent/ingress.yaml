@@ -28,7 +28,7 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: qbit-redirect
+  name: qbit-strip
 spec:
   stripPrefix:
     prefixes:
