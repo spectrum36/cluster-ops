@@ -35,14 +35,14 @@ spec:
               value: /config
           livenessProbe:
             httpGet:
-              path: /jelly/health
+              path: /health
               port: http
             initialDelay: 10
             periodSeconds: 10
             failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /jelly/health
+              path: /health
               port: http
             initialDelaySeconds: 5
             periodSeconds: 10
