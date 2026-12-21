@@ -29,7 +29,7 @@ spec:
       defaultReplicaCount: 1
       storageMinimalAvailablePercentage: 15
       autoSalvage: true
-      nodeDrainPolicy: block-if-contains-last-replica
+      nodeDrainPolicy: block-for-eviction-if-contains-last-replica
 
     persistence:
       defaultClass: true
