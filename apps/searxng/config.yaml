@@ -4,7 +4,7 @@ kind: ConfigMap
 metadata:
   name: searxng-config
 data:
-  settings_yml: |
+  settings-yml: |
     use_default_settings: true
     server:
       limiter: true
@@ -15,7 +15,7 @@ data:
       formats:
         - html
         - json
-  limiter_toml: |
+  limiter-toml: |
     [bodetection.ip_lists]
     pass_ip = [
       "10.0.0.0/8",

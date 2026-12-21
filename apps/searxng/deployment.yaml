@@ -55,10 +55,10 @@ spec:
               mountPath: /etc/searxng
             - name: config-files
               mountPath: /etc/searxng/settings.yml
-              subPath: settings_yml
+              subPath: settings-yml
             - name: config-files
               mountPath: /etc/searxng/limiter.toml
-              subPath: limiter_toml
+              subPath: limiter-toml
           resources:
             requests:
               cpu: 100m
@@ -66,8 +66,8 @@ spec:
             limits:
               memory: 512Mi
       volumes:
-        - name: configDir
+        - name: config-dir
           emptyDir: {}
-        - name: configFiles
+        - name: config-files
           configMap:
             name: searxng-config
