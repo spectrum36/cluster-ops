@@ -10,6 +10,7 @@ spec:
       match: PathPrefix(`/searxng`)
       middlewares:
         - name: searx-redirect
+        - name: searx-headers
         - name: searx-strip
       services:
         - name: searxng
@@ -24,6 +25,15 @@ spec:
     regex: ^(https?)://([^/]+)/searxng$
     replacement: ${1}://${2}/searxng/
     permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: searx-headers
+spec:
+  headers:
+    customRequestHeaders:
+      X-Script-Name: "/searxng"
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
