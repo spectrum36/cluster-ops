@@ -17,10 +17,6 @@ spec:
       labels:
         app: searxng
     spec:
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
       containers:
         - name: searxng
           image: searxng/searxng:latest
@@ -30,7 +26,7 @@ spec:
               protocol: TCP
           env:
             - name: SEARXNG_VALKEY_URL
-              value: "valkey://valkey.searxng.svc.cluster.local:6379/0"
+              value: "valkey://valkey:6379/0"
             - name: SEARXNG_SECRET
               valueFrom:
                 secretKeyRef:
@@ -56,7 +52,7 @@ spec:
             - name: config-files
               mountPath: /etc/searxng/settings.yml
               subPath: settings-yml
-            - name: config-files
+            - name: config-files  
               mountPath: /etc/searxng/limiter.toml
               subPath: limiter-toml
           resources:
