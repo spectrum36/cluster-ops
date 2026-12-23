@@ -7,6 +7,6 @@ resources:
   - service.yaml
   - ingress.yaml
 configMapGenerator:
-  name: beets-config
-  files:
-    - config.yaml
+  - name: beets-config
+    files:
+      - config.yaml
