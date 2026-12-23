@@ -56,10 +56,21 @@ spec:
               mountPath: /config
             - name: music
               mountPath: /music
+            - name: beets-data
+              mountPath: /beets
+            - name: beets-confif
+              mountPath: /beets/config.yaml
+              subPath: config.yaml
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: lidarr-d
+        - name: beets-data
+          persistentVolumeClaim:
+            claimName: beets-d
+        - name: beets-config
+          configMap:
+            name: beets-config
         - name: music
           persistentVolumeClaim:
             claimName: music-pvc
