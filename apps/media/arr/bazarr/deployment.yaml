@@ -64,6 +64,6 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: bazarr-d
-        - name: medua
+        - name: media
           persistentVolumeClaim:
             claimName: media-pvc
