@@ -1,0 +1,53 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beets
+  labels:
+    app: beets
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: beets
+  template:
+    metadata:
+      labels:
+        app: beets
+    spec:
+      containers:
+        - name: beets
+          image: lscr.io/linuxserver/beets:latest
+          ports:
+            - name: http
+              containerPort: 8337
+              protocol: TCP
+          env:
+            - name: TZ
+              value: America/Chicago
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: config-file
+              mountPath: /config/config.yaml
+              subPath: config.yaml
+              readOnly: true
+            - name: music
+              mountPath: /music
+              readOnly: true
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: beets-d
+        - name: config-file
+          configMap:
+            name: beets-config
+        - name: music
+          persistentVolumeClaim:
+            claimName: music-pvc

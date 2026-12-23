@@ -1,0 +1,28 @@
+---
+directory: /music
+library: /config/musiclibrary.db
+
+import:
+  write: true
+  copy: false
+  move: false
+
+web:
+  host: 0.0.0.0
+  port: 8337
+
+plugins:
+  - embedart
+  - fetchart
+  - musicbrainz
+  - web
+  - autobpm
+  - lyrics
+  - replaygain
+  - chroma
+
+fetchart:
+  auto: true
+
+embedart:
+  auto: true
