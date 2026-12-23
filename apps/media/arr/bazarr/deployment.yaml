@@ -32,7 +32,7 @@ spec:
             - name: TZ
               value: America/Chicago
             - name: BAZARR__SERVER__URLBASE
-              value: /bazarr
+              value: /
             - name: BAZARR__SERVER__ALLOWEDHOSTS
               value: "*"
             - name: BAZARR__SERVER__BINDADDRESS
