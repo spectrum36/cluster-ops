@@ -36,7 +36,7 @@ spec:
               fi
               chown -R 1000:1000 /config/config
           volumeMounts:
-            - name: config
+            - name: data
               mountPath: /config
       containers:
         - name: bazarr
