@@ -21,6 +21,23 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
+      initContainers:
+        - name: set-base-url
+          image: mikefarah/yq:4
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /config/config
+              if [ ! -f /config/config/config.yaml ]; then
+                printf "general:\n  base_url: /bazarr\n" > /config/config/config.yaml
+              else
+                yq -i '.general.base_url = "/bazarr"' /config/config/config.yaml
+              fi
+              chown -R 1000:1000 /config/config
+          volumeMounts:
+            - name: config
+              mountPath: /config
       containers:
         - name: bazarr
           image: lscr.io/linuxserver/bazarr:latest
