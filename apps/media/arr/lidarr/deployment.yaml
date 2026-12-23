@@ -58,7 +58,7 @@ spec:
               mountPath: /music
             - name: beets-data
               mountPath: /beets
-            - name: beets-confif
+            - name: beets-config
               mountPath: /beets/config.yaml
               subPath: config.yaml
       volumes:
