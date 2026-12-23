@@ -1,0 +1,69 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bazarr
+  labels:
+    app: bazarr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: bazarr
+  template:
+    metadata:
+      labels:
+        app: bazarr
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: bazarr
+          image: lscr.io/linuxserver/bazarr:latest
+          ports:
+            - name: http
+              containerPort: 6767
+              protocol: TCP
+          env:
+            - name: TZ
+              value: America/Chicago
+            - name: BAZARR__SERVER__URLBASE
+              value: /bazarr
+            - name: BAZARR__SERVER__ALLOWEDHOSTS
+              value: "*"
+            - name: BAZARR__SERVER__BINDADDRESS
+              value: "*"
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            initialDelay: 5
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          volumeMounts:
+            - name: data
+              mountPath: /config
+            - name: media
+              mountPath: /movies
+              subPath: media/movies
+            - name: media
+              mountPath: /tv
+              subPath: media/shows
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: bazarr-d
+        - name: medua
+          persistentVolumeClaim:
+            claimName: media-pvc
