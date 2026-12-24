@@ -41,10 +41,10 @@ spec:
               value: /navi
             - name: ND_SESSIONTIMEOUT
               value: "87600h"
-            - value: SQLITE_TMPDIR
-              name: "/data"
-            - value: TMPDIR
-              name: "/data"
+            - name: SQLITE_TMPDIR
+              value: "/data"
+            - name: TMPDIR
+              value: "/data"
           livenessProbe:
             httpGet:
               path: /ping
