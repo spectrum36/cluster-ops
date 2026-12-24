@@ -57,6 +57,8 @@ spec:
             - name: music
               mountPath: /music
               readOnly: true
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -64,3 +66,6 @@ spec:
         - name: music
           persistentVolumeClaim:
             claimName: music-pvc
+        - name: tmp
+          emptyDir:
+            sizeLimit: 5Gi
