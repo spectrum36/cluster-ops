@@ -19,7 +19,7 @@ spec:
     spec:
       chart: zot
       version: "0.2.x"
-      sourcRef:
+      sourceRef:
         kind: HelmRepository
         name: project-zot
         namespace: registry
