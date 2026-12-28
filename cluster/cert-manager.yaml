@@ -22,4 +22,4 @@ spec:
       namespace: network
   timeout: 5m
   dependsOn:
-    - cert-manager
+    - name: cert-manager
