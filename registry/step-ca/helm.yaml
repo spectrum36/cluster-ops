@@ -24,7 +24,7 @@ spec:
         name: smallstep
         namespace: flux-system
   valuesFrom:
-    - kind: secret
+    - kind: Secret
       name: step-ca-values
       valuesKey: values_yaml
   values:
