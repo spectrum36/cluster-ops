@@ -22,7 +22,7 @@ spec:
       version: "1.20.x"
       sourceRef:
         kind: HelmRepository
-        name: jetstack
+        name: cert-manager
         namespace: network
       interval: 12h
 
