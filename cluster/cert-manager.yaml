@@ -15,8 +15,6 @@ spec:
     provider: sops
     secretRef:
       name: sops-age
-  dependsOn:
-    - name: cert-manager-helm
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
