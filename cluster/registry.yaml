@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./registry
+  path: ./apps/registry
   prune: true
   sourceRef:
     kind: GitRepository
