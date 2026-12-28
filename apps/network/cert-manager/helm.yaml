@@ -1,13 +1,13 @@
----
-apiVerison: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: jetstack
-  namespace: network
-spec:
-  interval: 1h
-  type: oci
-  url: oci://quay.io/jetstack/charts
+# ---
+# apiVerison: source.toolkit.fluxcd.io/v1
+# kind: HelmRepository
+# metadata:
+#   name: jetstack
+#   namespace: network
+# spec:
+#   interval: 1h
+#   type: oci
+#   url: oci://quay.io/jetstack/charts
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
