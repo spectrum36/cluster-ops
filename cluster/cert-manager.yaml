@@ -16,3 +16,4 @@ spec:
     secretRef:
       name: sops-age
   timeout: 5m
+  wait: true
