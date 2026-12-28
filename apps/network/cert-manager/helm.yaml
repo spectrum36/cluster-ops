@@ -29,7 +29,7 @@ spec:
   install:
     crds: CreateReplace
 
-  update:
+  upgrade:
     crds: CreateReplace
 
   values:
