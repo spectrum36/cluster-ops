@@ -3,7 +3,7 @@ apiVerison: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
   name: jetstack
-  namespace: flux-system
+  namespace: network
 spec:
   interval: 1h
   type: oci
@@ -23,7 +23,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: jetstack
-        namespace: flux-system
+        namespace: network
       interval: 12h
 
   install:
