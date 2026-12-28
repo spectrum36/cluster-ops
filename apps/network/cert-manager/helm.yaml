@@ -23,7 +23,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: cert-manager
-        namespace: network
+        namespace: flux-system
       interval: 12h
 
   install:
