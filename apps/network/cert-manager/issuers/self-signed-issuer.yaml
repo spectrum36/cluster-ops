@@ -4,4 +4,4 @@ kind: ClusterIssuer
 metadata:
   name: self-signed
 spec:
-  self-signed: {}
+  selfSigned: {}
