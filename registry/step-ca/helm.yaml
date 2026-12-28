@@ -23,20 +23,20 @@ spec:
         kind: HelmRepository
         name: smallstep
         namespace: flux-system
-    valuesFrom:
-      - kind: secret
-        name: step-ca-values
-        valuesKey: values_yaml
-    values:
-      replicaCount: 1
-      bootstrap:
-        enabled: false
-      service:
-        type: ClusterIP
-        port: 443
-        targetPort: 9000
-      ca:
-        db:
-          enabled: true
-          persistent: true
-          size: 1Gi
+  valuesFrom:
+    - kind: secret
+      name: step-ca-values
+      valuesKey: values_yaml
+  values:
+    replicaCount: 1
+    bootstrap:
+      enabled: false
+    service:
+      type: ClusterIP
+      port: 443
+      targetPort: 9000
+    ca:
+      db:
+        enabled: true
+        persistent: true
+        size: 1Gi
