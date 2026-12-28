@@ -39,7 +39,7 @@ spec:
 
     replicaCount: 2
 
-    resouces:
+    resources:
       requests:
         cpu: 50m
         memory: 64Mi
