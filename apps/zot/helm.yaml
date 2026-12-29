@@ -1,0 +1,52 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: project-zot
+  namespace: registry
+spec:
+  interval: 1h
+  url: https://zotregistry.dev/helm-charts
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: zot
+  namespace: registry
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: zot
+      version: "0.2.x"
+      sourceRef:
+        kind: HelmRepository
+        name: project-zot
+        namespace: registry
+      interval: 12h
+  values:
+    replicaCount: 1
+    service:
+      type: ClusterIP
+      port: 5000
+
+    persistence: true
+    pvc:
+      create: true
+      storageClass: longhorn
+      accessMode: ReadWriteOnce
+      storage: 50Gi
+
+    mountSecret: true
+    secretFiles:
+      htpasswd: |-
+        admin:$2y$05$0rLiT/ao6HNtHY1xNH06R.6TsrU2V06Ymw7jy346aZBgUBmsxDR4K
+
+    ingress:
+      enabled: true
+      className: traefik
+      hosts:
+        - host: https://zot.torment-nexus.org
+          paths:
+            - path: /
+              pathType: Prefix

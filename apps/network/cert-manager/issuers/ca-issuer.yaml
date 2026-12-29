@@ -9,7 +9,7 @@ spec:
   commonName: cluster-ca
   secretName: cluster-ca-secret
   duration: 87600h
-  renewBfore: 8760h
+  renewBefore: 8760h
   privateKey:
     algorithm: ECDSA
     size: 256
