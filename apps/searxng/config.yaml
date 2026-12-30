@@ -21,8 +21,8 @@ data:
     ipv6_prefix = 64
 
     trusted_proxies = [
-      '127.0.0.0/8'
-      '::1'
+      '127.0.0.0/8',
+      '::1',
     ]
 
     [botdetection.ip_limit]
